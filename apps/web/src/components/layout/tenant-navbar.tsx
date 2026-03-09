@@ -56,13 +56,21 @@ export function TenantNavbar({ tenantName, tenantSlug: _tenantSlug }: { tenantNa
                 </div>
 
                 <div className="flex items-center gap-4">
-                    {/* Mocked auth state for local demo */}
-                    <div className="flex items-center gap-2">
-                        <div className="h-9 w-9 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">
-                            D
-                        </div>
-                        <span className="text-sm font-medium hidden sm:inline-block">Demo User</span>
-                    </div>
+                    <SignedIn>
+                        <UserButton
+                            afterSignOutUrl="/"
+                            appearance={{
+                                elements: {
+                                    avatarBox: "h-9 w-9"
+                                }
+                            }}
+                        />
+                    </SignedIn>
+                    <SignedOut>
+                        <SignInButton mode="modal">
+                            <Button size="sm">Sign In</Button>
+                        </SignInButton>
+                    </SignedOut>
 
                     {/* Mobile Menu Toggle */}
                     <button

@@ -11,8 +11,7 @@ import { useAuth } from '@clerk/nextjs';
 export const trpcReact: CreateTRPCReact<AppRouter, unknown> = createTRPCReact<AppRouter>();
 
 export function TRPCReactProvider({ children }: { children: React.ReactNode }) {
-    // const { getToken } = useAuth();
-    const getToken = async () => null;
+    const { getToken } = useAuth();
 
     const [queryClient] = useState(
         () =>

@@ -49,8 +49,12 @@ function extractTenantSlug(hostname: string): string | null {
  *
  * 1. Extracts the tenant slug from the hostname subdomain
  * 2. Injects `x-tenant-slug` into request headers for downstream usage
+ * 3. Chains with Clerk's auth middleware for session management
+ *
+ * @param request - The incoming Next.js request.
+ * @returns Modified response with tenant headers injected.
  */
-export default async function middleware(request: NextRequest) {
+export default clerkMiddleware(async (auth, request: NextRequest) => {
     const hostname = request.headers.get('host') ?? '';
     const slug = extractTenantSlug(hostname);
     const { pathname, search } = request.nextUrl;
@@ -62,6 +66,8 @@ export default async function middleware(request: NextRequest) {
         requestHeaders.set('x-tenant-slug', slug);
 
         // Rewrite to the tenant route group if a slug is present
+        // We'll use a specific path prefix for tenant routes to avoid conflicts
+        // but for now let's try a simple rewrite to handle the root tenant page
         return NextResponse.rewrite(new URL(`/${slug}${pathname}${search}`, request.url), {
             request: {
                 headers: requestHeaders,
@@ -74,7 +80,7 @@ export default async function middleware(request: NextRequest) {
             headers: requestHeaders,
         },
     });
-}
+});
 
 export const config = {
     matcher: [

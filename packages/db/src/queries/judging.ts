@@ -1,5 +1,4 @@
 import { prisma } from '../client';
-import type { Prisma } from '@prisma/client';
 
 /**
  * Get rubrics for a specific hackathon.
