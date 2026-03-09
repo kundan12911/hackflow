@@ -1,0 +1,39 @@
+{
+    "name": "@hackflow/api",
+    "version": "0.1.0",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.mjs",
+            "require": "./dist/index.js"
+        }
+    },
+    "scripts": {
+        "dev": "tsx watch src/index.ts",
+        "build": "tsup src/index.ts --format esm --dts",
+        "start": "node dist/index.js",
+        "typecheck": "tsc --noEmit",
+        "lint": "eslint src/ --ext .ts",
+        "test": "echo \"No tests yet\""
+    },
+    "dependencies": {
+        "@clerk/backend": "^1.15.0",
+        "@hackflow/config": "workspace:*",
+        "@hackflow/db": "workspace:*",
+        "@hackflow/types": "workspace:*",
+        "@trpc/server": "^11.0.0-rc.0",
+        "cors": "^2.8.5",
+        "dotenv": "^17.3.1",
+        "superjson": "^2.2.0",
+        "zod": "^3.23.0"
+    },
+    "devDependencies": {
+        "@types/cors": "^2.8.17",
+        "@types/node": "^20.14.0",
+        "tsup": "^8.3.0",
+        "tsx": "^4.19.0",
+        "typescript": "^5.5.0"
+    }
+}

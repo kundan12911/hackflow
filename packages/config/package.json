@@ -1,0 +1,20 @@
+{
+    "name": "@hackflow/config",
+    "version": "0.1.0",
+    "private": true,
+    "main": "./src/index.ts",
+    "types": "./src/index.ts",
+    "scripts": {
+        "typecheck": "tsc --noEmit",
+        "lint": "eslint src/ --ext .ts"
+    },
+    "dependencies": {
+        "@t3-oss/env-core": "^0.11.0",
+        "dotenv": "^17.3.1",
+        "zod": "^3.23.0"
+    },
+    "devDependencies": {
+        "@types/node": "^20.14.0",
+        "typescript": "^5.5.0"
+    }
+}
